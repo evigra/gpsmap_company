@@ -1,0 +1,48 @@
+<odoo>
+
+
+    
+    <record id="fleet_vehicle_log_contract_view_form" model="ir.ui.view">
+        <field name="name">fleet_vehicle_log_contract_view_form</field>
+        <field name="model">fleet.vehicle.log.contract</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_log_contract_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='user_id']" position="before">
+                <field name="customer_id"
+                    invisible="True"
+                    options="{'no_create': True, 'no_create_edit': True}"
+                />
+            </xpath>
+
+            <xpath expr="//field[@name='insurer_id']" position="attributes">
+                <attribute name="domain">[('customer_id', '=', customer_id),('supplier_rank', '>', 0)]</attribute>
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="domain">[('customer_ids', 'in', customer_id)]</attribute>
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+            </xpath>
+
+        </field>
+    </record>    
+
+
+    <record id="fleet_vehicle_log_contract_view_tree_inherit" model="ir.ui.view">
+        <field name="name">fleet.vehicle.log.contract.tree.inherit</field>
+        <field name="model">fleet.vehicle.log.contract</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_log_contract_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='start_date']" position="before">
+                <field name="customer_id"
+                    
+                    options="{'no_create': True, 'no_create_edit': True}"
+                />
+            </xpath>
+
+
+        </field>
+    </record>
+
+</odoo>

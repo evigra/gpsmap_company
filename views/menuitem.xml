@@ -1,0 +1,75 @@
+<odoo>
+
+    <record id="gps_devices_rule_customer" model="ir.rule">
+        <field name="name">GPS Devices - Customer Filter</field>
+        <field name="model_id" ref="gpsmap.model_gps_devices"/>
+        <field name="domain_force">[('customer_id', 'in', user.customer_ids.ids)]</field>
+    </record>
+
+    <record id="gps_geofence_rule_customer" model="ir.rule">
+        <field name="name">GPS Geofence - Customer Filter</field>
+        <field name="model_id" ref="gpsmap.model_gps_geofence"/>
+        <field name="domain_force">['|', ('customer_id', 'in', user.customer_ids.ids), ('all', '=', True)]</field>
+    </record>
+
+
+    <record id="fleet_vehicle_assignation_log_rule_customer" model="ir.rule">
+        <field name="name">Assignation Log - Customer and Driver Filter</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle_assignation_log"/>
+        <field name="domain_force">
+            [
+                ('customer_id', 'in', user.customer_ids.ids),
+                ('driver_id.commercial_partner_id', 'in', user.customer_ids.ids)
+            ]
+        </field>
+    </record>
+
+    <record id="fleet_vehicle_log_contract_rule" model="ir.rule">
+        <field name="name">Contratos por clientes asignados</field>
+        <field name="model_id" ref="fleet.model_fleet_vehicle_log_contract"/>
+        <field name="domain_force">
+            [('customer_id', 'in', user.customer_ids.ids)]
+        </field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+<!--
+
+
+
+
+
+    <record id='gpsmap_company_action' model='ir.actions.act_window'>
+        <field name="name">Customer</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+    </record>
+    <menuitem action="gpsmap_company_action" parent="fleet.fleet_configuration" id="gps_company_menu"  groups="fleet.fleet_group_user"/>
+
+
+
+    <record id="gpsmap.fleet_gps_devices_action" model="ir.actions.act_window">
+        <field name="domain">[('customer_id', 'in', context.get('customer_ids', []))]</field>
+    </record>
+    
+    <record id="gpsmap.fleet_gps_devices_action" model="ir.actions.act_window">
+        <field name="domain">[('customer_id', 'in',customer_ids]</field>
+    </record>
+    <record id="gpsmap.fleet_gps_devices_action" model="ir.actions.act_window">
+        <field name="domain" eval="[]"/>
+    </record>
+
+    -->    
+    
+    <!--
+    <record id="gps_devices_rule_customer" model="ir.rule">
+        <field name="name">GPS Devices - Customer Filter</field>
+        <field name="model_id" ref="gpsmap.model_gps_devices"/>
+        <field name="domain_force">
+            [('customer_id', 'in', customer_ids.ids)]
+        </field>
+        <field name="groups" eval="[(4, ref('fleet.fleet_group_manager'))]"/>
+    </record>
+    -->
+
+</odoo>

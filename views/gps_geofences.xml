@@ -1,0 +1,44 @@
+<odoo>
+    <record id="gps_geofence_view_form" model="ir.ui.view">
+        <field name="name">gps_geofence.form</field>
+        <field name="model">gps_geofence</field>
+        <field name="inherit_id" ref="gpsmap.gps_geofence_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='hidden']" position="after">
+                <field name="customer_id"
+                    options="{'no_create': True, 'no_create_edit': True}"
+                />
+                <field name="all"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="gps_geofence_view_tree" model="ir.ui.view">
+        <field name="name">gps_geofence.tree</field>
+        <field name="model">gps_geofence</field>
+        <field name="inherit_id" ref="gpsmap.gps_geofence_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='hidden']" position="after">
+                <field name="customer_id"/>
+                <field name="all"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id='gps_geofence_view_search' model='ir.ui.view'>
+        <field name="name">gps_geofence.search</field>
+        <field name="model">gps_geofence</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter string="My geofences" name="my_geofecnes" 
+                    domain="['|',('all', '=', False),('customer_id', '!=', False)]"/>
+
+            </search>
+        </field>
+    </record>
+
+
+
+</odoo>

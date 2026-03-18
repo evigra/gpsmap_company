@@ -1,0 +1,15 @@
+.o_main_navbar .o_active_customer {
+    color: white !important;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-size: 13px;
+}
+
+.o_main_navbar .o_active_customer span {
+    color: white !important;
+}
+
+.o_main_navbar .o_active_customer:hover {
+    background-color: transparent;
+}
