@@ -10,13 +10,17 @@
 
             <xpath expr="//field[@name='user_id']" position="before">
                 <field name="customer_id"
-                    invisible="True"
+                    
                     options="{'no_create': True, 'no_create_edit': True}"
                 />
             </xpath>
+            <xpath expr="//field[@name='vehicle_id']" position="attributes">
+                <attribute name="domain">[('customer_id', '=', customer_id),]</attribute>               
+                <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
+            </xpath>            
 
             <xpath expr="//field[@name='insurer_id']" position="attributes">
-                <attribute name="domain">[('customer_id', '=', customer_id),('supplier_rank', '>', 0)]</attribute>
+                <attribute name="domain">[('supplier_rank', '>', 0), ('parent_id', '=', customer_id),]</attribute>               
                 <attribute name="options">{'no_create': True, 'no_create_edit': True}</attribute>
             </xpath>
             <xpath expr="//field[@name='user_id']" position="attributes">
