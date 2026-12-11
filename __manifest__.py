@@ -38,6 +38,7 @@ Main features
         'views/fleet_vehicle.xml',
         'views/fleet_vehicle_assignation_log.xml',
         'views/fleet_vehicle_log_contract.xml',
+        'views/fleet_vehicle_log_services.xml',
         'views/gps_devices.xml',
         'views/gps_geofences.xml',
         'views/gps_mirror.xml',

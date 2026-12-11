@@ -7,3 +7,4 @@ from . import gps_mirror
 from . import ir_http
 from . import fleet_vehicle_assignation_log
 from . import fleet_vehicle_log_contract
+from . import fleet_vehicle_log_services
